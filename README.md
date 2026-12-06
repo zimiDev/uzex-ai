@@ -32,7 +32,18 @@ Copy [`.env.example`](.env.example) to `.env` and set `GEMINI_API_KEY` for live 
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open [the local web app](http://127.0.0.1:8000/) or [the API docs](http://127.0.0.1:8000/docs). The public API includes `POST /api/ask`, `GET /api/examples`, and `GET /api/health`.
+Open [the registry assistant](http://127.0.0.1:8000/tahlil) to ask the example question above. The [home page](http://127.0.0.1:8000/) opens UZEX Talab. Both share the [interactive API docs](http://127.0.0.1:8000/docs).
+
+To check the registry assistant from a terminal, run these commands after Uvicorn starts:
+
+```bash
+curl -fsS http://127.0.0.1:8000/api/health
+curl -fsS http://127.0.0.1:8000/api/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"2025 yilda paxta jami qancha tonna sotilgan?","language":"uz"}'
+```
+
+The health response includes `data_asof` and `fake_llm`. The answer response includes the generated SQL, supporting rows, and a `session_id` to reuse for follow-up questions. Fetch the UI's example groups with `GET /api/examples`.
 
 ## Repository layout
 
