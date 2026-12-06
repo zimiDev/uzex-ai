@@ -2,6 +2,8 @@
 
 A FastAPI application for asking questions about Uzbekistan's commodity exchange deal registry. The web interface presents the answer alongside its filters and supporting rows, with options to inspect the SQL and export the evidence as CSV.
 
+<img src="docs/answer-flow.svg" width="100%" alt="Question goes to validated read-only SQL, then the answer and evidence are generated from returned rows.">
+
 ## Example question
 
 > 2025 yilda paxta jami qancha tonna sotilgan?  
@@ -18,6 +20,10 @@ The app identifies the commodity, date range, and unit, then queries the registr
 
 The repository also includes a market dashboard and **UZEX Talab**, a demand-focused exchange prototype.
 
+## Demo without an API key
+
+Set `UZEX_FAKE_LLM=1` when following the local setup below. Start with an [example question](static/examples.json), inspect the returned SQL and supporting rows, then export the result as CSV. For the system design, see the [architecture overview](docs/architecture.html).
+
 ## Run locally
 
 Use Python 3.12 and the included `data/uzex.duckdb` snapshot. Create and activate a virtual environment, then run:
@@ -33,6 +39,10 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 Open [the local web app](http://127.0.0.1:8000/) or [the API docs](http://127.0.0.1:8000/docs). The public API includes `POST /api/ask`, `GET /api/examples`, and `GET /api/health`.
+
+## Verify
+
+Run `python -m pytest -q` from the repository root. The fake planner and bundled snapshot support local checks without a Gemini API key. The live provider is not exercised by the offline suite. Four source-to-snapshot comparisons run only when the corresponding raw CSV files are available; the public checkout skips those comparisons explicitly. [CI runs](https://github.com/zimiDev/uzex-ai/actions).
 
 ## Repository layout
 
