@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" role="img" aria-labelledby="title desc">
+  <title id="title">UZEX AI — From question to evidence</title>
+  <desc id="desc">A question is translated to SQL. The application validates it, queries DuckDB read-only and returns a grounded answer with evidence and CSV export.</desc>
+  <rect width="840" height="250" rx="20" fill="#17243b"/>
+  <text x="28" y="45" fill="#f8efe0" font-family="system-ui,sans-serif" font-weight="700" font-size="26">From question to evidence</text>
+  <g font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#17243b">
+    <rect x="28" y="75" width="181" height="104" rx="13" fill="#f8efe0"/><text x="43" y="106">01  Question</text>
+    <rect x="229" y="75" width="181" height="104" rx="13" fill="#f8efe0"/><text x="244" y="106">02  Validate SQL</text>
+    <rect x="430" y="75" width="181" height="104" rx="13" fill="#f8efe0"/><text x="445" y="106">03  Query data</text>
+    <rect x="631" y="75" width="181" height="104" rx="13" fill="#9cd4bd"/><text x="646" y="106">04  Show evidence</text>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="15" fill="#293853">
+    <text x="43" y="137">How much cotton</text><text x="43" y="158">sold in 2025?</text>
+    <text x="244" y="137">Check the proposed</text><text x="244" y="158">read-only statement</text>
+    <text x="445" y="137">Run against the</text><text x="445" y="158">DuckDB snapshot</text>
+    <text x="646" y="137">Answer, SQL, and</text><text x="646" y="158">CSV export</text>
+  </g>
+  <text x="28" y="218" fill="#c7d4ea" font-family="system-ui,sans-serif" font-size="16">The model interprets the question. The database supplies the numbers.</text>
+</svg>

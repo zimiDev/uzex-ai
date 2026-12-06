@@ -130,6 +130,7 @@ def test_word_order_synonyms_merged(con):
 
 
 # ---- independent recomputation with pandas ---------------------------------
+@pytest.mark.skipif(not glob.glob(os.path.join(DATA, "deals_*.csv")), reason="comparison requires source CSVs that are not bundled")
 def test_amount_uzs_matches_pandas(con):
     d = pd.concat([pd.read_csv(f, dtype=str, usecols=["Номер сделки", "Дата сделки", "Сумма сделки", "Тип контракта"])
                    for f in sorted(glob.glob(os.path.join(DATA, "deals_*.csv")))])
@@ -206,6 +207,7 @@ def _raw_contracts():
         return list(csv.DictReader(f))
 
 
+@pytest.mark.skipif(not os.path.isfile(os.path.join(ROOT, "uzex_spot_data", "contracts.csv")), reason="comparison requires source CSVs that are not bundled")
 def test_contract_class_matches_raw_card(con):
     import sys
     sys.path.insert(0, os.path.join(ROOT, "pipeline"))
@@ -217,6 +219,7 @@ def test_contract_class_matches_raw_card(con):
     assert con.execute("SELECT count(*) FROM contracts WHERE family_key='cotton' AND grade_class=2").fetchone()[0] == expected
 
 
+@pytest.mark.skipif(not os.path.isfile(os.path.join(ROOT, "uzex_spot_data", "contracts.csv")), reason="comparison requires source CSVs that are not bundled")
 def test_contract_brand_matches_raw_card(con):
     n = sum(1 for c in _raw_contracts() if "аи-92" in (c["Наименование продукта"] + " " + c["Марка товара"]).lower())
     assert con.execute("SELECT count(*) FROM contracts WHERE brand='АИ-92'").fetchone()[0] == n == 108
@@ -226,6 +229,7 @@ def test_due_dates_are_dates(con):
     assert con.execute("SELECT typeof(pay_due_date), typeof(delivery_due_date) FROM deals LIMIT 1").fetchone() == ("DATE", "DATE")
 
 
+@pytest.mark.skipif(not glob.glob(os.path.join(DATA, "deals_*.csv")), reason="comparison requires source CSVs that are not bundled")
 def test_at_start_price_matches_raw_decimal_comparison(con):
     from decimal import Decimal
     d = pd.concat([pd.read_csv(f, dtype=str) for f in sorted(glob.glob(os.path.join(DATA, "deals_*.csv")))], ignore_index=True)
