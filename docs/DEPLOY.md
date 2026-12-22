@@ -3,9 +3,12 @@
 ## 0. Lokal tayyorgarlik
 ```bash
 cp .env.example .env            # GEMINI_API_KEY va DOMAIN ni to'ldiring
-.venv/bin/python -I pipeline/build_db.py   # data/uzex.duckdb (80 MB)
-.venv/bin/python -I -m pytest tests -q
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest tests -q
 ```
+
+Repo ichidagi `data/uzex.duckdb` bilan deploy qilish mumkin. Baza nusxasini yangilash kerak bo‘lsa, [ma’lumotlarni qayta tayyorlash tartibiga](DATA_LAYER.md) qarang.
 
 ## 1. Oracle VM
 - Shape: VM.Standard.A1.Flex (ARM), 2 OCPU / 12 GB yetarli. Ubuntu 22.04/24.04.
@@ -37,10 +40,12 @@ rsync -az --exclude .venv --exclude uzex_spot_data --exclude .git ./ ubuntu@<ip>
 ```bash
 ssh ubuntu@<ip>
 cd ~/uzex-ai && docker compose up -d --build
-docker compose logs -f api        # "Uvicorn running" ko'rinsin
-curl -s https://$DOMAIN/api/health
+docker compose ps
+docker compose logs --tail 100 api
+curl -fsS https://uzex-ai.duckdns.org/api/health
 ```
-Caddy Let's Encrypt sertifikatni avtomatik oladi (80/443 ochiq bo'lishi shart).
+
+`curl` buyrug‘ida `.env` faylidagi `DOMAIN` qiymatini ishlating. Compose `.env` faylini avtomatik o‘qiydi, terminalda esa `DOMAIN` o‘zgaruvchisi avtomatik o‘rnatilmaydi. Tekshiruv muvaffaqiyatli bo‘lsa, API `ok: true` qiymatini JSON orqali qaytaradi. Caddy TLS sertifikatini avtomatik olishi uchun domen VM IP manziliga yo‘naltirilgan va 80/443 portlari ochiq bo‘lishi kerak.
 
 ## 5. Yangilash
 ```bash
