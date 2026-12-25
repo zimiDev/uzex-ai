@@ -1,5 +1,7 @@
 # UZEX AI
 
+[![Tests](https://github.com/zimiDev/uzex-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/zimiDev/uzex-ai/actions/workflows/tests.yml)
+
 A FastAPI application for asking questions about Uzbekistan's commodity exchange deal registry. The web interface presents the answer alongside its filters and supporting rows, with options to inspect the SQL and export the evidence as CSV.
 
 <img src="docs/answer-flow.svg" width="100%" alt="Question goes to validated read-only SQL, then the answer and evidence are generated from returned rows.">
