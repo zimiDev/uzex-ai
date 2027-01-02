@@ -1,7 +1,7 @@
 # UZEX AI Hackathon 2026 — Saralash bosqichi. Yechim tavsifi / Описание решения
 
-**Prototip:** https://<DOMAIN>  (veb-xizmat, o‘rnatish va ro‘yxatdan o‘tish talab qilinmaydi; telefon va kompyuterda ishlaydi)
-**Jamoa:** <Team lead>, Abubakr <...>, Azimjon <...>
+**Prototip / Прототип:** veb-xizmat, telefon va kompyuterda ishlaydi. Lokal ishga tushirish: [README](../README.md#run-locally)
+**Jamoa / Команда:** Bexzod Axmadjonov, Abubakr, Azimjon Yusupov
 
 ---
 

@@ -2,16 +2,30 @@
 
 [![Tests](https://github.com/zimiDev/uzex-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/zimiDev/uzex-ai/actions/workflows/tests.yml)
 
-A FastAPI application for asking questions about Uzbekistan's commodity exchange deal registry. The web interface presents the answer alongside its filters and supporting rows, with options to inspect the SQL and export the evidence as CSV.
+**A team project built for the UZEX AI Hackathon 2026 (qualifying round).**
+
+A FastAPI application for asking questions about a commodity exchange deal registry in Uzbek or Russian. The web interface presents the answer alongside its filters and supporting rows, with options to inspect the SQL and export the evidence as CSV.
 
 <img src="docs/answer-flow.svg" width="100%" alt="Question goes to validated read-only SQL, then the answer and evidence are generated from returned rows.">
+
+## Team
+
+We built the prototype as a three-person team in November 2026.
+
+| Member | Contribution in this repository |
+| --- | --- |
+| Bexzod Axmadjonov | Application code: data pipeline, question-to-SQL planning, validation, web interface and UZEX Talab |
+| Azimjon Yusupov ([@zimiDev](https://github.com/zimiDev)) | Repository upkeep after the hackathon: documentation, offline API tests, CI and deployment checks |
+| Abubakr | Team member |
+
+The table follows the [commit history](https://github.com/zimiDev/uzex-ai/commits/main), so it does not show work done outside Git.
 
 ## Example question
 
 > 2025 yilda paxta jami qancha tonna sotilgan?  
 > How many tonnes of cotton were sold in 2025?
 
-The app identifies the commodity, date range, and unit, then queries the registry for the matching quantity. See [more example questions](static/examples.json). The included dataset is a snapshot through October 30, 2026.
+The app identifies the commodity, date range, and unit, then queries the registry for the matching quantity. See [more example questions](static/examples.json). The included dataset is a snapshot through October 30, 2026. It was made for the hackathon: every company, tax number and amount in it is fictional.
 
 ## How it works
 
